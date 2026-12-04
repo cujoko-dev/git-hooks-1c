@@ -101,10 +101,9 @@ dependency.
 
 ## Testing
 
-Run relevant checks with `pdm run -p .dev …` or through the project's run
-wrapper when required. Match coverage to the change and risk. Add or update
-focused tests when existing checks would miss a meaningful regression.
-Report what actually ran, its result and any material gaps.
+Run Python checks with `pdm run -p .dev …` through the project's run wrapper
+where required. Add or update focused tests when existing checks would miss
+a meaningful regression.
 
 ## Reading files: keep the context small
 
@@ -139,14 +138,34 @@ under the workspace root on other hosts).
 
 ## Working style
 
-- Ground diagnoses and reviews in code, tests, logs or live state. For
-  read-only requests, gather evidence without changing state.
+- Distinguish verified facts, evidence-based conclusions, working assumptions
+  and unverified claims. Check material assumptions against relevant code,
+  configuration, documentation or observed command and test output. Confirm
+  APIs, options and behavior before relying on them. Cite evidence for material
+  claims and state the risk of assumptions you cannot verify. For read-only
+  requests, gather evidence without changing state.
+- Try safe, in-scope fixes for blockers and continue independent work when
+  possible. Make low-impact, reversible choices yourself. Ask when uncertainty
+  materially affects architecture, security, compatibility, public contracts
+  or irreversible changes. Tell the user about material blockers and explain
+  any proposed scope change as it arises.
+- Before closing, check the deliverable against the original requirements and
+  acceptance criteria. Run relevant tests, builds, static analysis or other
+  checks on the intended result. Fix underlying failures within scope while
+  preserving the intended coverage and acceptance criteria. Implement the
+  full contract, including cases absent from current tests.
+- In the final report, say what was delivered and how it was checked. Report
+  observed passes and failures, runner skips, unavailable checks and checks
+  you chose to omit. Identify partial delivery, unmet requirements,
+  material blockers, limits, known defects and risks. State the assumptions,
+  tradeoffs and independent decisions that shaped the result. Omit empty
+  sections and keep the detail proportional to the task.
 - Apply shared changes across affected checkouts when the task calls for it.
   Maintain shared agent rules in `Others/dev-utils/agent-rules`.
 - For BSL edits, use `Others/dev-utils/skills/bsl-evotor-formatting/SKILL.md`
   and preserve the project's encoding and line endings.
-- In readiness reviews, give a verdict, evidence and blockers. Trace service
-  boundaries through dependencies and call paths.
+- In readiness reviews, trace service boundaries through dependencies and call
+  paths and give a readiness verdict.
 - Expose new validation commands through the project's CLI or menu entry points
   when users need to run them.
 
@@ -156,8 +175,7 @@ under the workspace root on other hosts).
   each contract and its enforcement. Verify proposed invariants against user
   requirements or existing code and tests. Prefer enforcement in code,
   schemas or focused tests.
-- Fix underlying failures and keep relevant checks effective. Ask before
-  relaxing a contract unless the requested change already authorizes it.
+- Ask before relaxing a contract unless the requested change already authorizes it.
 - Check `docs/decisions/` for relevant decisions. Record significant choices
   using the repository's existing format once accepted. Supersede an earlier
   decision with a new record when the choice changes.
